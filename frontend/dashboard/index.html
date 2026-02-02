@@ -2,104 +2,34 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>analytics - siteline</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        article[data-chart] {
-            height: 200px;
-            display: flex;
-            align-items: flex-end;
-            gap: 2px;
-            padding: 1rem;
-        }
-
-        article[data-chart] figure {
-            flex: 1;
-            background: var(--accent);
-            border-radius: 2px 2px 0 0;
-            min-height: 4px;
-            transition: height 0.3s, opacity 0.15s;
-            opacity: 0.7;
-            position: relative;
-        }
-
-        article[data-chart] figure:hover {
-            opacity: 1;
-        }
-
-        article[data-chart] figure figcaption {
-            position: absolute;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--bg-alt);
-            border: 1px solid var(--border);
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            white-space: nowrap;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.15s;
-            margin-bottom: 4px;
-        }
-
-        article[data-chart] figure:hover figcaption {
-            opacity: 1;
-        }
-
-        section[data-stats] dl {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-        }
-
-        section[data-stats] dl div {
-            background: var(--bg-alt);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1rem;
-        }
-
-        section[data-lists] {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-        }
-
-        section[data-snippet] pre {
-            position: relative;
-        }
-
-        section[data-snippet] button {
-            position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
-            padding: 0.375rem 0.75rem;
-            background: var(--accent);
-            color: white;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 0.375rem;
-        }
-
-        section[data-snippet] button:hover {
-            background: var(--accent-hover);
-        }
-
-        @media (max-width: 768px) {
-            section[data-stats] dl {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            section[data-lists] {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>dashboard - siteline</title>
+    <meta name="description" content="lightweight website analytics focused on privacy">
+    <meta name="author" content="mazz.digital">
+    <link rel="canonical" href="https://siteline.mazz.digital/dashboard/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="siteline">
+    <meta property="og:title" content="dashboard - siteline">
+    <meta property="og:description" content="lightweight website analytics focused on privacy">
+    <meta property="og:url" content="https://siteline.mazz.digital/dashboard/">
+    <meta property="og:image" content="https://siteline.mazz.digital/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="1200">
+    <meta property="og:image:alt" content="siteline">
+    <meta name="theme-color" content="#00909E">
+    <meta name="color-scheme" content="light dark">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="siteline">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="icon" type="image/svg+xml" href="../favicon/favicon.svg">
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="manifest" href="../site.webmanifest">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
     <aside>
@@ -108,11 +38,11 @@
             siteline
         </h1>
         <nav>
-            <a href="dashboard.html">
+            <a href="../dashboard/" aria-current="page">
                 <svg viewBox="0 0 512 512"><path d="M192 80c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 352c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-352zM0 272c0-26.5 21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 160c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48L0 272zM432 96l32 0c26.5 0 48 21.5 48 48l0 288c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-288c0-26.5 21.5-48 48-48z"/></svg>
                 sites
             </a>
-            <a href="settings.html">
+            <a href="../settings/">
                 <svg viewBox="0 0 512 512"><path d="M195.1 9.5C198.1-5.3 211.2-16 226.4-16l59.8 0c15.2 0 28.3 10.7 31.3 25.5L332 79.5c14.1 6 27.3 13.7 39.3 22.8l67.8-22.5c14.4-4.8 30.2 1.2 37.8 14.4l29.9 51.8c7.6 13.2 4.9 29.8-6.5 39.9L447 233.3c.9 7.4 1.3 15 1.3 22.7s-.5 15.3-1.3 22.7l53.4 47.5c11.4 10.1 14 26.8 6.5 39.9l-29.9 51.8c-7.6 13.1-23.4 19.2-37.8 14.4l-67.8-22.5c-12.1 9.1-25.3 16.7-39.3 22.8l-14.4 69.9c-3.1 14.9-16.2 25.5-31.3 25.5l-59.8 0c-15.2 0-28.3-10.7-31.3-25.5l-14.4-69.9c-14.1-6-27.2-13.7-39.3-22.8L73.5 432.3c-14.4 4.8-30.2-1.2-37.8-14.4L5.8 366.1c-7.6-13.2-4.9-29.8 6.5-39.9l53.4-47.5c-.9-7.4-1.3-15-1.3-22.7s.5-15.3 1.3-22.7L12.3 185.8c-11.4-10.1-14-26.8-6.5-39.9L35.7 94.1c7.6-13.2 23.4-19.2 37.8-14.4l67.8 22.5c12.1-9.1 25.3-16.7 39.3-22.8L195.1 9.5zM256.3 336a80 80 0 1 0 -.6-160 80 80 0 1 0 .6 160z"/></svg>
                 settings
             </a>
@@ -129,82 +59,68 @@
         </footer>
     </aside>
     <header>
-        <h1 data-site-name>loading...</h1>
+        <h1>sites</h1>
         <nav>
             <button data-menu aria-label="menu">
                 <svg viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg>
             </button>
-            <select data-range>
-                <option value="7">last 7 days</option>
-                <option value="30" selected>last 30 days</option>
-                <option value="90">last 90 days</option>
-            </select>
+            <button data-add-site>
+                <svg viewBox="0 0 448 512"><path d="M256 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 160-160 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l160 0 0 160c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160 160 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-160 0 0-160z"/></svg>
+                add site
+            </button>
         </nav>
     </header>
     <main>
-        <section data-stats>
-            <dl>
-                <div>
-                    <dt>total views</dt>
-                    <dd data-total-views>0</dd>
-                </div>
-                <div>
-                    <dt>unique visitors</dt>
-                    <dd data-total-visitors>0</dd>
-                </div>
-                <div>
-                    <dt>avg. views/day</dt>
-                    <dd data-avg-views>0</dd>
-                </div>
-                <div>
-                    <dt>bounce rate</dt>
-                    <dd data-bounce-rate>0%</dd>
-                </div>
-            </dl>
-        </section>
-        <section>
-            <header>
-                <h2>views over time</h2>
-            </header>
-            <article data-chart></article>
-        </section>
-        <section data-lists>
-            <article>
-                <header>
-                    <h3>top pages</h3>
-                </header>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>page</th>
-                            <th>views</th>
-                        </tr>
-                    </thead>
-                    <tbody data-pages></tbody>
-                </table>
-            </article>
-            <article>
-                <header>
-                    <h3>referrers</h3>
-                </header>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>source</th>
-                            <th>visits</th>
-                        </tr>
-                    </thead>
-                    <tbody data-referrers></tbody>
-                </table>
-            </article>
-        </section>
-        <section data-snippet>
-            <header>
-                <h2>tracking snippet</h2>
-            </header>
-            <pre><code data-code></code><button data-copy><svg viewBox="0 0 448 512"><path d="M192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-200.6c0-17.4-7.1-34.1-19.7-46.2L370.6 17.8C358.7 6.4 342.8 0 326.3 0L192 0zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-64 0 0 16-192 0 0-256 16 0 0-64-16 0z"/></svg>copy</button></pre>
+        <section data-sites>
+            <p data-empty hidden>no sites yet. add your first site to get started.</p>
         </section>
     </main>
-    <script src="app.js"></script>
+    <dialog data-add-dialog>
+        <header>
+            <h2>add site</h2>
+            <button data-close aria-label="close">
+                <svg viewBox="0 0 384 512"><path d="M55.1 73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L147.2 256 9.9 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192.5 301.3 329.9 438.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.8 256 375.1 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192.5 210.7 55.1 73.4z"/></svg>
+            </button>
+        </header>
+        <form data-add-form>
+            <label>
+                site name
+                <input type="text" name="name" required placeholder="my website">
+            </label>
+            <label>
+                domain
+                <input type="text" name="domain" required placeholder="example.com">
+            </label>
+        </form>
+        <footer>
+            <button data-close>cancel</button>
+            <button data-submit>add site</button>
+        </footer>
+    </dialog>
+    <template data-site-template>
+        <article data-site>
+            <header>
+                <h3 data-name></h3>
+                <p data-domain></p>
+            </header>
+            <dl>
+                <div>
+                    <dt>views today</dt>
+                    <dd data-views>0</dd>
+                </div>
+                <div>
+                    <dt>visitors today</dt>
+                    <dd data-visitors>0</dd>
+                </div>
+            </dl>
+            <nav>
+                <a data-view href="#">view analytics</a>
+                <button data-delete aria-label="delete site">
+                    <svg viewBox="0 0 448 512"><path d="M136.7 5.9L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-8.7-26.1C306.9-7.2 294.7-16 280.9-16L167.1-16c-13.8 0-26 8.8-30.4 21.9zM416 144L32 144 53.1 467.1C54.7 492.4 75.7 512 101 512L347 512c25.3 0 46.3-19.6 47.9-44.9L416 144z"/></svg>
+                </button>
+            </nav>
+        </article>
+    </template>
+    <script src="../js/app.js"></script>
 </body>
 </html>

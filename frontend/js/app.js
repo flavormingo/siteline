@@ -47,11 +47,11 @@
 
     function logout() {
         localStorage.removeItem('siteline_token');
-        location.href = 'login.html';
+        location.href = '../login/';
     }
 
     function requireAuth() {
-        if (!token) location.href = 'login.html';
+        if (!token) location.href = '../login/';
     }
 
     function initLogin() {
@@ -68,7 +68,7 @@
                 }
             }).then(function(res) {
                 localStorage.setItem('siteline_token', res.token);
-                location.href = 'dashboard.html';
+                location.href = '../dashboard/';
             }).catch(function(err) {
                 alert(err.message || 'login failed');
             });
@@ -102,7 +102,7 @@
                 });
             }).then(function(res) {
                 localStorage.setItem('siteline_token', res.token);
-                location.href = 'dashboard.html';
+                location.href = '../dashboard/';
             }).catch(function(err) {
                 alert(err.message || 'registration failed');
             });
@@ -131,7 +131,7 @@
                         var clone = template.content.cloneNode(true);
                         clone.querySelector('[data-name]').textContent = site.name;
                         clone.querySelector('[data-domain]').textContent = site.domain;
-                        clone.querySelector('[data-view]').href = 'site.html?id=' + site.id;
+                        clone.querySelector('[data-view]').href = '../site/?id=' + site.id;
                         clone.querySelector('[data-delete]').addEventListener('click', function() {
                             if (confirm('delete ' + site.name + '?')) {
                                 api('/api/collections/sites/records/' + site.id, { method: 'DELETE' })
@@ -206,7 +206,7 @@
         var params = new URLSearchParams(location.search);
         var siteId = params.get('id');
         if (!siteId) {
-            location.href = 'dashboard.html';
+            location.href = '../dashboard/';
             return;
         }
 
@@ -221,11 +221,11 @@
             site = res;
             siteName.textContent = site.name;
             document.title = site.name + ' - siteline';
-            var snippet = '<script src="' + location.origin + '/siteline.js" data-site="' + site.id + '" data-api="' + API + '/api"><\/script>';
+            var snippet = '<script src="' + location.origin + '/js/siteline.js" data-site="' + site.id + '" data-api="' + API + '/api"><\/script>';
             codeEl.textContent = snippet;
             loadStats();
         }).catch(function() {
-            location.href = 'dashboard.html';
+            location.href = '../dashboard/';
         });
 
         function loadStats() {

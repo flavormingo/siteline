@@ -1,6 +1,6 @@
 @font-face {
     font-family: berkeley;
-    src: url(fonts/berkeley.woff2) format(woff2);
+    src: url(../font/berkeley.woff2) format(woff2);
     font-display: swap;
 }
 
