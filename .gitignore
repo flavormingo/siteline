@@ -1,0 +1,9 @@
+.claude/
+.playwright-mcp/
+.DS_Store
+*.log
+node_modules/
+backend/pb_data/
+backend/pocketbase
+backend/CHANGELOG.md
+backend/LICENSE.md

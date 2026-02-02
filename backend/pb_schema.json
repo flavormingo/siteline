@@ -1,0 +1,69 @@
+[
+    {
+        "name": "sites",
+        "type": "base",
+        "schema": [
+            {
+                "name": "name",
+                "type": "text",
+                "required": true
+            },
+            {
+                "name": "domain",
+                "type": "text",
+                "required": true
+            },
+            {
+                "name": "user",
+                "type": "relation",
+                "required": true,
+                "options": {
+                    "collectionId": "_pb_users_auth_",
+                    "cascadeDelete": false,
+                    "maxSelect": 1
+                }
+            }
+        ],
+        "listRule": "@request.auth.id = user.id",
+        "viewRule": "@request.auth.id = user.id",
+        "createRule": "@request.auth.id != ''",
+        "updateRule": "@request.auth.id = user.id",
+        "deleteRule": "@request.auth.id = user.id"
+    },
+    {
+        "name": "pageviews",
+        "type": "base",
+        "schema": [
+            {
+                "name": "site",
+                "type": "relation",
+                "required": true,
+                "options": {
+                    "collectionId": "sites",
+                    "cascadeDelete": true,
+                    "maxSelect": 1
+                }
+            },
+            {
+                "name": "path",
+                "type": "text",
+                "required": false
+            },
+            {
+                "name": "referrer",
+                "type": "text",
+                "required": false
+            },
+            {
+                "name": "visitor_id",
+                "type": "text",
+                "required": false
+            }
+        ],
+        "listRule": "@request.auth.id != '' && site.user.id = @request.auth.id",
+        "viewRule": "@request.auth.id != '' && site.user.id = @request.auth.id",
+        "createRule": "",
+        "updateRule": null,
+        "deleteRule": "@request.auth.id != '' && site.user.id = @request.auth.id"
+    }
+]
